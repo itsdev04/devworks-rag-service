@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: devworks-rag-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/rag_db
+    username: postgres
+    password: postgres
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true # Creates the vector_store table and extension
+        index-type: HNSW # Optimized for performance
+        dimensions: 768 # Matches nomic-embed-text dimensions
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3.2
+      embedding:
+        options:
+          model: nomic-embed-text
